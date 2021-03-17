@@ -1,4 +1,4 @@
-import { NEW_CARD, EXEC_CARD } from '../constants/ActionTypes'
+import { DRAW_CARD, EXEC_CARD } from '../constants/ActionTypes'
 import { ActionType } from '../types/actionObj'
 import { map, withLatestFrom, filter } from 'rxjs/operators'
 import { isOfType } from 'typesafe-actions'
@@ -12,7 +12,7 @@ export const newCardEpic = (
   state$: StateObservable<StateType>,
 ) =>
   action$.pipe(
-    filter(isOfType(NEW_CARD)),
+    filter(isOfType(DRAW_CARD)),
     withLatestFrom(state$),
     map(([action, state]) => {}),
   )
