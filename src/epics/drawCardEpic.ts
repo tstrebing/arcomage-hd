@@ -21,7 +21,7 @@ import { concat, interval, merge, Observable, of } from 'rxjs'
 import playSound from '../utils/playSound'
 import { randomWithProbs } from '../utils/randomWithProbs'
 
-export const switchTurnEpic = (
+export const nextRoundEpic = (
   action$: ActionsObservable<ActionType>,
   state$: StateObservable<StateType>,
 ) =>
@@ -48,4 +48,4 @@ export const switchTurnEpic = (
     }),
   )
 
-export default switchTurnEpic
+export default nextRoundEpic
