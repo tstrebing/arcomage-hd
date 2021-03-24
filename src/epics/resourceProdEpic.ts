@@ -42,7 +42,7 @@ export const resourceProdEpic = (
         noSound: true,
       }))
 
-      return merge(
+      return concat(
         of({
           type: UPDATE_STATUS,
           payload,
