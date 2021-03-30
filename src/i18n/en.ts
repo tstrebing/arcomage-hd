@@ -16,7 +16,7 @@ export const i18n = {
 
   'You Win!': 'You Win!',
   'You Lose!': 'You Lose!',
-  'Draw Game': 'Draw Game',
+  'Tie Game': 'Tie Game',
 
   Preferences: 'Preferences',
   'Your Name:': 'Your Name:',
