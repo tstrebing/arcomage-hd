@@ -2,6 +2,7 @@ import {
   CHANGE_SETTINGS_AND_INIT,
   CHANGE_SETTINGS,
   INIT,
+  ABORT_ALL,
 } from '../constants/ActionTypes'
 import { RootActionType } from '../types/actionObj'
 import { filter, concatMap } from 'rxjs/operators'
@@ -18,6 +19,9 @@ export const changeSettingsAndInitEpic = (
     filter(isOfType(CHANGE_SETTINGS_AND_INIT)),
     concatMap(({ payload }) =>
       concat(
+        of({
+          type: ABORT_ALL,
+        }),
         of({
           type: CHANGE_SETTINGS,
           payload,
