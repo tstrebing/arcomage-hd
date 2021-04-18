@@ -5,7 +5,7 @@ import { isOfType } from 'typesafe-actions'
 import { ActionsObservable, StateObservable } from 'redux-observable'
 import { RootStateType } from '../../types/state'
 import { EMPTY } from 'rxjs'
-import { drawCardQueue as q } from '../../utils/drawCardQueue'
+import { drawCardQueue as q } from '../../utils/queues'
 
 export default (
   action$: ActionsObservable<RootActionType>,
