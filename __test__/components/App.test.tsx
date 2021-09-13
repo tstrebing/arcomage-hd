@@ -25,4 +25,11 @@ it('renders App and has clickable button(s)', () => {
   buttons.forEach((button) => {
     button.simulate('click')
   })
+  const inputs = wrapper.find('input')
+  expect(inputs.length > 0).toBeTruthy()
+  inputs.forEach((input) => {
+    input.simulate('click')
+  })
 })
+
+// console.log(wrapper.debug())
