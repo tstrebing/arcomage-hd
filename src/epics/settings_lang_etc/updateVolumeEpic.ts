@@ -10,6 +10,7 @@ import { isOfType } from 'typesafe-actions'
 import { ofType, StateObservable } from 'redux-observable'
 import { RootStateType } from '../../types/state'
 import { lsSet } from '../../utils/localstorage'
+import { defaultStereo } from '../../constants/defaultSettings'
 
 export default (
   action$: Observable<RootActionType>,
@@ -20,7 +21,11 @@ export default (
     mergeMap((action) => {
       const { volume } = action
       lsSet((draft) => {
-        draft.volume = volume
+        if (draft.sound === undefined) {
+          draft.sound = { volume, stereo: defaultStereo }
+        } else {
+          draft.sound.volume = volume
+        }
       })
       return of<RootActionType>({
         type: UPDATE_VOLUME_MAIN,
