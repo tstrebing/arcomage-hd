@@ -11,6 +11,7 @@ import { ofType, StateObservable } from 'redux-observable'
 import { RootStateType } from '../../types/state'
 import { lsSet } from '../../utils/localstorage'
 import {
+  defaultNoanim,
   defaultPixelation,
   defaultVisualvalues,
 } from '../../constants/defaultSettings'
@@ -28,6 +29,7 @@ export default (
           draft.visual = {
             pixelation: defaultPixelation,
             visualvalues: { ...defaultVisualvalues, ...payload },
+            noanim: defaultNoanim,
           }
         } else {
           draft.visual.visualvalues = {
